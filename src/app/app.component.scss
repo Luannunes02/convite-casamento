@@ -72,12 +72,20 @@ body {
     font-size: 1.05rem;
     line-height: 1.7;
   }
+
+  .signature {
+    margin-top: 35px;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: $primary;
+  }
 }
 
 /* PRESENTES */
 .gifts {
   padding: 80px 20px;
   text-align: center;
+  cursor: pointer;
 
   h2 {
     color: $primary;
@@ -97,25 +105,54 @@ body {
     overflow: hidden;
     box-shadow: 0 15px 40px rgba(0,0,0,.1);
     transition: transform .4s, box-shadow .4s;
+    cursor: pointer;
 
     &:hover {
       transform: translateY(-10px) scale(1.03);
       box-shadow: 0 25px 60px rgba(0,0,0,.18);
     }
 
-    img {
+    /* IMAGE CONTAINER */
+    .gift-image {
+      position: relative;
       width: 100%;
-      height: 200px;
-      object-fit: cover;
-      transition: transform .6s;
+      height: 220px;
+      overflow: hidden;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
     }
 
-    &:hover img {
-      transform: scale(1.1);
+    /* BLURRED BACKGROUND */
+    .gift-image::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      filter: blur(25px);
+      transform: scale(1.2);
+      z-index: 1;
+    }
+
+    /* MAIN IMAGE */
+    .gift-image img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* 🔑 mantém proporção */
+      transition: transform .6s ease;
+    }
+
+    &:hover .gift-image img {
+      transform: scale(1.05);
     }
 
     .gift-info {
       padding: 20px;
+      text-align: center;
     }
 
     h3 {
@@ -227,6 +264,101 @@ footer {
   transform-origin: center;
 }
 
+.pix-modal {
+  padding: 30px 25px;
+}
+
+.modal-price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: $primary;
+  margin-bottom: 25px;
+}
+
+.pix-box {
+  background: linear-gradient(180deg, #f8f0fb, #ffffff);
+  border-radius: 25px;
+  padding: 25px 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.12);
+  animation: fadeUp .6s ease;
+}
+
+.pix-qr {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+
+  img {
+    width: 220px;
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    animation: pulse 2.5s infinite;
+  }
+}
+
+.pix-label {
+  display: block;
+  font-size: .9rem;
+  opacity: .7;
+  margin-bottom: 8px;
+}
+
+.pix-key-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pix-key {
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  background: rgba($primary, .1);
+  padding: 10px 16px;
+  border-radius: 20px;
+}
+
+.copy-btn {
+  border: none;
+  background: $primary;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .3s ease;
+
+  &:hover {
+    background: darken($primary, 8%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+  }
+
+  &:active {
+    transform: scale(.95);
+  }
+}
+
+.pix-hint {
+  margin-top: 18px;
+  font-size: .9rem;
+  opacity: .7;
+}
+
+/* animação suave */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ===== ANIMATION ===== */
 .modal-animate {
   animation: modalEnter 0.45s ease-out;
@@ -268,6 +400,7 @@ footer {
 .image-wrapper {
   position: relative;
   width: 100%;
+  margin: 0 auto;
   height: 260px;
   overflow: hidden;
   background: #f3f3f3;

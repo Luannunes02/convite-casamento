@@ -1,6 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ModalModule, BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
+import { HttpClient } from '@angular/common/http';
+
+interface Gift {
+  produto: string;
+  valor: number;
+  imagem: string;
+}
 
 @Component({
   selector: 'app-root',
@@ -9,28 +16,30 @@ import { ModalModule, BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
 
   weddingDate = '27 de Junho de 2026';
-  pixCpf = '03265491102';
+  pixCpf = '61999088328';
 
-  gifts = [
-    {
-      produto: 'Jogo de Panelas Premium',
-      valor: 450.00,
-      imagem: 'https://images.unsplash.com/photo-1583778176476-4a8b02d0c0f4'
-    },
-    {
-      produto: 'Lua de Mel dos Sonhos',
-      valor: 300.00,
-      imagem: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee'
-    }
-  ];
+  gifts: Gift[] = [];
 
   selectedGift: any;
   modalRef?: BsModalRef;
 
-  constructor(private modalService: BsModalService) {}
+  constructor(private modalService: BsModalService, private http: HttpClient) {}
+
+  ngOnInit(): void {
+    this.loadGifts();
+  }
+
+  loadGifts() {
+    this.http
+      .get<Gift[]>('/presentes.json')
+      .subscribe({
+        next: (data) => this.gifts = data,
+        error: (err) => console.error('Erro ao carregar presentes', err)
+      });
+  }
 
   openModal(template: any, gift: any) {
     this.selectedGift = gift;
@@ -39,7 +48,14 @@ export class AppComponent {
     });
   }
 
-  get pixQrCode(): string {
-    return `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=PIX|CPF:${this.pixCpf}`;
+  copyPixKey() {
+    if (!this.pixCpf) return;
+
+    navigator.clipboard.writeText(this.pixCpf).then(() => {
+      // feedback simples (opcional)
+      alert('Chave Pix copiada com sucesso 💜');
+    }).catch(() => {
+      alert('Não foi possível copiar a chave Pix');
+    });
   }
 }

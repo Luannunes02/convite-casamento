@@ -11,9 +11,22 @@
     </div>
 
     <p class="invite">
-      Com muita alegria no coração, convidamos você para celebrar conosco
-      o início da nossa vida juntos. Sua presença será um presente
-      inesquecível para nós.
+      Com imensa alegria e o coração transbordando de amor, convidamos você
+      para testemunhar e celebrar conosco um dos dias mais especiais de
+      nossas vidas. <br><br>
+
+      No dia em que nossos caminhos, escolhidos por Deus e guiados pelo
+      amor, se unem para sempre, dando início a uma nova história escrita
+      com carinho, companheirismo e sonhos compartilhados. <br><br>
+
+      Sua presença tornará esse momento ainda mais completo e
+      inesquecível, pois cada sorriso, abraço e gesto de carinho farão
+      parte da memória que levaremos para toda a vida.
+    </p>
+    
+    <p class="signature">
+      Com amor, <br>
+      <strong>Luan & Mayra</strong>
     </p>
   </div>
 </section>
@@ -28,7 +41,13 @@
       *ngFor="let gift of gifts"
       (click)="openModal(giftModal, gift)"
     >
-      <img [src]="gift.imagem" alt="{{ gift.produto }}">
+      <!-- IMAGE WRAPPER -->
+      <div
+        class="gift-image"
+        [style.--bg-image]="'url(' + gift.imagem + ')'"
+      >
+        <img [src]="gift.imagem" alt="{{ gift.produto }}">
+      </div>
 
       <div class="gift-info">
         <h3>{{ gift.produto }}</h3>
@@ -73,17 +92,40 @@
     </div>
 
     <!-- BODY -->
-    <div class="modal-body text-center">
+    <div class="modal-body text-center pix-modal">
 
       <p class="modal-price">
         R$ {{ selectedGift?.valor | number:'1.2-2' }}
       </p>
 
       <div class="pix-box">
-        <img [src]="pixQrCode" alt="QR Code Pix" />
 
-        <span class="pix-label">Chave Pix (CPF)</span>
-        <strong class="pix-key">{{ pixCpf }}</strong>
+        <div class="pix-qr">
+          <img src="qr-code.jpeg" alt="QR Code Pix" />
+        </div>
+
+        <span class="pix-label">
+          Chave Pix (Telefone)
+        </span>
+
+        <div class="pix-key-wrapper">
+          <strong class="pix-key">
+            {{ pixCpf }}
+          </strong>
+
+          <button
+            class="copy-btn"
+            (click)="copyPixKey()"
+            title="Copiar chave Pix"
+          >
+            Copiar
+          </button>
+        </div>
+
+        <p class="pix-hint">
+          Toque em copiar ou use o QR Code para presentear 💜
+        </p>
+
       </div>
 
     </div>
