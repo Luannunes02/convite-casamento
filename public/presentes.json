@@ -40,11 +40,6 @@
       "imagem": "presentes/8.jpeg"
     },
     {
-      "produto": "Rechaud Elétrico Members Triplo Buffet Slow Cooker 3 Panelas",
-      "valor": 470.00,
-      "imagem": "presentes/9.jpeg"
-    },
-    {
       "produto": "Mixer Turbo Chef 3 Em 1 200w Triturador E Fuet Elgin",
       "valor": 105.00,
       "imagem": "presentes/10.jpeg"
@@ -158,5 +153,29 @@
       "produto": "Lixeira Aço Inox 12l E 3l Kit C/ Pedal Banheiro Cozinha Embalagem Amarela",
       "valor": 150.00,
       "imagem": "presentes/32.jpeg"
+    },
+    {
+      "produto": "Ferro de passar roupa",
+      "valor": 150.00,
+      "imagem": "presentes/33.jpeg"
+    },
+    {
+      "produto": "Chaleira Elétrica",
+      "valor": 36.00,
+      "imagem": "presentes/34.jpeg"
+    },
+    {
+      "produto": "Forma de Vidro",
+      "valor": 66.00,
+      "imagem": "presentes/35.jpeg"
+    },{
+      "produto": "Filtro de água",
+      "valor": 580.00,
+      "imagem": "presentes/36.jpeg"
+    },
+    {
+      "produto": "Forno elétrico 50l",
+      "valor": 430.00,
+      "imagem": "presentes/37.jpeg"
     }
 ]

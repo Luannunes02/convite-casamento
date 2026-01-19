@@ -21,7 +21,7 @@ body {
 .hero {
   position: relative;
   min-height: 100vh;
-  background-image: url('https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac');
+  background-image: url('https://img.freepik.com/fotos-gratis/prepare-a-colocacao-de-anel-no-dedo-da-noiva_1157-338.jpg');
   background-size: cover;
   background-position: center;
   display: flex;
@@ -32,7 +32,7 @@ body {
   .overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(183,132,214,.85), rgba(255,255,255,.85));
+    background: linear-gradient(180deg, rgba(155, 45, 224, 0.85), rgb(255, 255, 255));
   }
 
   .hero-content {
@@ -40,6 +40,90 @@ body {
     text-align: center;
     max-width: 600px;
     animation: fadeIn 1.5s ease;
+  }
+
+  .hero-cha {
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: $primary;
+
+    .amp {
+      font-weight: 300;
+      margin: 0 6px;
+    }
+  }
+
+  .tagline {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: darken($primary, 10%);
+  }
+}
+
+/* ===============================
+   COMPONENTES REUTILIZÁVEIS
+================================ */
+
+.hero-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #4a4a4a;
+}
+
+.date-badge {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #9acfa4, #cfead6);
+  color: #2f5f3e;
+  font-weight: 600;
+  font-size: 1.1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+  small {
+    font-weight: 400;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+}
+
+.event-box {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+  padding: 18px 22px;
+  border-left: 4px solid #9acfa4;
+  font-size: 0.95rem;
+}
+
+.signature {
+  font-size: 1.1rem;
+  color: $primary;
+
+  strong {
+    font-size: 1.25rem;
+  }
+}
+
+/* Animação reaproveitável */
+.floating {
+  animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+  .text-primary {
+    color: $primary;
   }
 
   h1 {
@@ -495,5 +579,92 @@ footer {
 
   .modal-price {
     font-size: 1.4rem;
+  }
+}
+
+.pix-modal {
+  .modal-price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $primary;
+    margin-bottom: 1rem;
+  }
+}
+
+.pix-box {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.pix-qr {
+  margin-bottom: 16px;
+
+  img {
+    max-width: 180px;
+    border-radius: 12px;
+  }
+}
+
+.pix-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.pix-key-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pix-key {
+  font-size: 1rem;
+  color: #333;
+}
+
+.copy-btn {
+  background: linear-gradient(135deg, #b784d6, #9acfa4);
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.pix-hint {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 10px;
+}
+
+/* CTA PIX */
+.pix-link {
+  font-size: 0.9rem;
+  color: #666;
+
+  .pix-cta {
+    margin-left: 4px;
+    font-weight: 600;
+    color: #2f5f3e;
+    text-decoration: none;
+    border-bottom: 1px dashed #9acfa4;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      color: #1e4430;
+      border-color: #1e4430;
+    }
   }
 }

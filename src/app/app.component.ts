@@ -18,8 +18,8 @@ interface Gift {
 })
 export class AppComponent implements OnInit {
 
-  weddingDate = '27 de Junho de 2026';
-  pixCpf = '61999088328';
+  weddingDate = '08 de Março de 2026';
+  pixCpf = '06399511127';
 
   gifts: Gift[] = [];
 
